@@ -1,0 +1,34 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      # The factory simulator the tests run against (its own repository folder, next to this one).
+      - name: Simulator
+        working-directory: .
+        run: |
+          test -d ../factory-sim/app || { echo "The simulator folder ../factory-sim is needed for the tests."; exit 0; }
+          pip install flask
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Tests (need the simulator next to this repository)
+        run: if [ -d ../../factory-sim/app ]; then npm test; else echo "simulator not available: tests skipped"; fi
+      - run: npm audit --omit=dev --audit-level=high
+      - name: No secrets in the repository
+        working-directory: .
+        run: |
+          ! git grep -nIE "sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}" -- ':!.github'

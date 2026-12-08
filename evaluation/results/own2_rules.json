@@ -1,0 +1,70 @@
+{
+  "scenario": "own2",
+  "file": "own2.json",
+  "at": "2026-12-08T13:38:49.522Z",
+  "ai": false,
+  "planner": {
+    "report": {
+      "cost": {
+        "expedite": 3625,
+        "holding": 2372.01,
+        "late_penalty": 13450,
+        "obsolete": 0,
+        "overtime": 360,
+        "waste": 0
+      },
+      "day": 26,
+      "kpi": {
+        "idle_minutes_lost": 0,
+        "late_days": 61,
+        "on_time": 54,
+        "on_time_pct": 77.1,
+        "open_orders": 3,
+        "orders_done": 67,
+        "orders_total": 70,
+        "shortage_events": 0,
+        "shortage_units": 0
+      },
+      "scenario": "own2",
+      "total_cost": 19807.01
+    },
+    "replanMs": {
+      "p50": 213,
+      "p95": 668,
+      "max": 1131
+    },
+    "fallbacks": [],
+    "reading": {
+      "fieldsRight": 54,
+      "fields": 54,
+      "accuracy": 100,
+      "misses": [],
+      "factsWithUnstatedNumbers": 0
+    },
+    "ai": []
+  },
+  "baseline": {
+    "cost": {
+      "expedite": 0,
+      "holding": 2118.63,
+      "late_penalty": 86200,
+      "obsolete": 0,
+      "overtime": 0,
+      "waste": 0
+    },
+    "day": 26,
+    "kpi": {
+      "idle_minutes_lost": 0,
+      "late_days": 27,
+      "on_time": 20,
+      "on_time_pct": 28.6,
+      "open_orders": 42,
+      "orders_done": 28,
+      "orders_total": 70,
+      "shortage_events": 34,
+      "shortage_units": 9210
+    },
+    "scenario": "own2",
+    "total_cost": 88318.63
+  }
+}

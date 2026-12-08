@@ -1,0 +1,43 @@
+{
+  "name": "kenari-planner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "nuxt dev --dotenv ../.env --host 127.0.0.1 --port 3200",
+    "build": "nuxt build",
+    "start": "node --env-file-if-exists=../.env .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint . ../tests",
+    "test": "vitest run",
+    "create-user": "node --env-file-if-exists=../.env scripts/create-user.ts",
+    "run-days": "node --env-file-if-exists=../.env scripts/run-days.ts",
+    "eval-facts": "node --env-file-if-exists=../.env scripts/eval-facts.ts",
+    "make-test-runs": "node scripts/make-test-runs.ts",
+    "capacity": "node --env-file-if-exists=../.env scripts/capacity.ts",
+    "export-run-log": "node --env-file-if-exists=../.env scripts/export-run-log.ts"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
+    "nuxt": "^4.7.1",
+    "nuxt-auth-utils": "^0.6.2",
+    "openai": "^7.71.0",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "autocannon": "^9.0.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1"
+  }
+}

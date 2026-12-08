@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-08T13:35:09.584Z",
+  "connections": 50,
+  "seconds": 20,
+  "events": 20,
+  "stateReads": {
+    "requests": 7696,
+    "perSecond": 384.8,
+    "latencyMs": {
+      "p50": 85,
+      "p97_5": 216,
+      "p99": 2159,
+      "max": 3903
+    },
+    "non2xx": 0,
+    "errors": 0,
+    "timeouts": 0,
+    "status429": 0
+  },
+  "burst": {
+    "injectSeconds": 2.254,
+    "msFromLastEventToPlan": 3896,
+    "planVersionsCreated": 3
+  },
+  "health": {
+    "perSecond": 672.2,
+    "p99": 66,
+    "non2xx": 0
+  }
+}

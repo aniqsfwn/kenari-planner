@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# Tooling
+node_modules/
+.nuxt/
+.output/
+.venv/
+__pycache__/
+dist/
+
+# Data the system creates while it runs
+.data/
+logs/raw/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Local exploration scripts and editor settings
+src/.scratch/
+.claude/

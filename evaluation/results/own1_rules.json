@@ -1,0 +1,79 @@
+{
+  "scenario": "own1",
+  "file": "own1.json",
+  "at": "2026-12-08T13:38:36.902Z",
+  "ai": false,
+  "planner": {
+    "report": {
+      "cost": {
+        "expedite": 2034,
+        "holding": 2675.05,
+        "late_penalty": 32350,
+        "obsolete": 0,
+        "overtime": 360,
+        "waste": 0
+      },
+      "day": 26,
+      "kpi": {
+        "idle_minutes_lost": 0,
+        "late_days": 124,
+        "on_time": 35,
+        "on_time_pct": 55.6,
+        "open_orders": 10,
+        "orders_done": 53,
+        "orders_total": 63,
+        "shortage_events": 0,
+        "shortage_units": 0
+      },
+      "scenario": "own1",
+      "total_cost": 37419.05
+    },
+    "replanMs": {
+      "p50": 286,
+      "p95": 563,
+      "max": 2659
+    },
+    "fallbacks": [],
+    "reading": {
+      "fieldsRight": 64,
+      "fields": 66,
+      "accuracy": 97,
+      "misses": [
+        {
+          "event": "E046",
+          "text": "Line S4 wave solder pot temperature unstable, running at about 60% until the vendor comes on Day 9.",
+          "wrong": [
+            "fraction_lost: expected 0.4, got 1",
+            "duration_days: expected 2, got null"
+          ]
+        }
+      ],
+      "factsWithUnstatedNumbers": 3
+    },
+    "ai": []
+  },
+  "baseline": {
+    "cost": {
+      "expedite": 0,
+      "holding": 1490.2,
+      "late_penalty": 55250,
+      "obsolete": 0,
+      "overtime": 0,
+      "waste": 0
+    },
+    "day": 26,
+    "kpi": {
+      "idle_minutes_lost": 0,
+      "late_days": 144,
+      "on_time": 25,
+      "on_time_pct": 39.7,
+      "open_orders": 16,
+      "orders_done": 47,
+      "orders_total": 63,
+      "shortage_events": 4,
+      "shortage_units": 213
+    },
+    "scenario": "own1",
+    "total_cost": 56740.2
+  }
+}

@@ -1,0 +1,4 @@
+facts prompt chars 4375
+facts tokens in/out 1500 89
+summary prompt chars 4136
+summary tokens in/out 1449 138 {"summary":"The plan adds rush order O0062 finishing day 8 and new order O0028 due day 13, while S2 and S5 breakdowns cause capacity loss on days 6-8. This delays orders like O0006, O0012, and O0019 waiting for S2, plus O0007 waiting for S1, increasing late penalties by RM 315. The plan purchases ma

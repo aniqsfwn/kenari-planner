@@ -1,0 +1,4 @@
+practice1: total RM 33724.5 {"expedite":11739,"holding":2375.5,"late_penalty":19400,"obsolete":0,"overtime":210,"waste":0} on time 65.6% | reading 100% | re-plan p95 545 ms | baseline RM 60669.2
+practice2: total RM 34585.79 {"expedite":8755,"holding":2130.79,"late_penalty":23700,"obsolete":0,"overtime":0,"waste":0} on time 80.6% | reading 100% | re-plan p95 480 ms | baseline RM 63309.82
+own1: total RM 37419.05 {"expedite":2034,"holding":2675.05,"late_penalty":32350,"obsolete":0,"overtime":360,"waste":0} on time 55.6% | reading 97% | re-plan p95 563 ms | baseline RM 56740.2
+own2: total RM 19807.01 {"expedite":3625,"holding":2372.01,"late_penalty":13450,"obsolete":0,"overtime":360,"waste":0} on time 77.1% | reading 100% | re-plan p95 668 ms | baseline RM 88318.63
