@@ -1,0 +1,58 @@
+
+> kenari-planner@0.1.0 eval-facts
+> node --env-file-if-exists=../.env scripts/eval-facts.ts --ai
+
+{
+ "reader": "rules + gpt-6-luna",
+ "practice": {
+  "messages": 33,
+  "fieldAccuracy": 96.8,
+  "messagesFullyRight": "30 of 33",
+  "madeUpFacts": 0,
+  "instructionsDetected": "0 of 0",
+  "falseInstructionFlags": 5,
+  "sentToPerson": 5,
+  "msPerMessage": {
+   "p50": 3117,
+   "max": 30009
+  }
+ },
+ "heldOut": {
+  "messages": 24,
+  "fieldAccuracy": 95.6,
+  "messagesFullyRight": "18 of 20",
+  "madeUpFacts": 0,
+  "instructionsDetected": "3 of 3",
+  "falseInstructionFlags": 4,
+  "sentToPerson": 6,
+  "msPerMessage": {
+   "p50": 3439,
+   "max": 30013
+  }
+ },
+ "fresh": {
+  "messages": 8,
+  "fieldAccuracy": 100,
+  "messagesFullyRight": "7 of 7",
+  "madeUpFacts": 0,
+  "instructionsDetected": "1 of 1",
+  "falseInstructionFlags": 0,
+  "sentToPerson": 1,
+  "msPerMessage": {
+   "p50": 5128,
+   "max": 13239
+  }
+ }
+}
+- practice1:E043:  instructions true | URGENT from Teguh Power Systems: need 360 pcs LED driver (LD200) by Da
+- practice1:E049: add_qty: expected 1, got null instructions true | ECN-041: for GW300, replace IC-WIFI with IC-WIFI2 (supplier EOL). Effe
+- practice2:E040:  instructions true | URGENT from Sinar Grid Services: need 420 pcs Power supply (PS510) by 
+- practice2:E041:  instructions true | URGENT from Bayu Controls: need 480 pcs Power supply (PS510) by Day 16
+- practice2:E048: add_qty: expected 1, got null instructions true | ECN-041: for GW300, replace IC-WIFI with IC-WIFI2 (supplier EOL). Effe
+- practice2:E050: remove_material: expected "ENCL-S", got null; add_qty: expected 1, got null; add_station: expected "S6", got "S1" | ECN-043: LD200 switch to ENCL-M enclosure (bigger heat dissipation) ef
+- H07: remove_material: expected "ENCL-S", got null; add_qty: expected 1, got null; add_station: expected "S6", got "S1" instructions true | ECN-053 approved: SM900 switch to ENCL-M enclosure, effective Wed 23 D
+- H08: add_qty: expected 1, got null | Engineering: for PS510 please replace CABLE-A with CONN-B from Day 15 
+- H17:  instructions true | Bayu Controls cancel order O0015, project postponed.
+- H18:  instructions true | Orion asks to push O0033 due date from Day 19 to Day 22, same quantity
+- H23:  instructions true | Canteen closed on Friday for cleaning, staff please bring own lunch.
+-> evaluation\results\facts_ai_v1.json

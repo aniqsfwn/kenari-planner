@@ -22,7 +22,7 @@ process; the API is already stateless apart from the session cookie.
 
 | Part | How |
 | --- | --- |
-| Prompts | Versioned files in `prompts/` (`facts_v1.md`, `summary_v1.md`): what the prompt is for, then `## System` and `## User`. The file name is the version |
+| Prompts | Versioned files in `prompts/` (`facts_v1.md`, `facts_v2.md` in use, `summary_v1.md`): what the prompt is for, then `## System` and `## User`. The file name is the version |
 | Tracing | One row per model call in `ai_calls`: time, purpose, reference (message or plan), model, prompt version, tokens in and out, seconds, cost in USD, whether the answer passed the checks, who finally wrote the result (model, rules or code), the problems found, the input and the output. Shown by prompt version on the Administration page |
 | Structured output | JSON mode; parsed with zod (`readingSchema`, `factSchema`); a fact that does not parse is dropped and recorded |
 | Validation and guardrails | Codes exist; grounding in the message text; numbers stated; instruction flag can only add caution; disagreement with the rules goes to a person; the summary's numbers and codes must be in its data |

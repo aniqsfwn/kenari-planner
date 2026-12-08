@@ -9,7 +9,7 @@ import { readingSchema, type Fact, type MessageIn, type Reading } from './types.
 // Reads one message: the rules first (instant, always there), then the model (better with vague or new wording).
 // Both outputs go through the same checks. The model's "gives instructions" flag can only add caution.
 
-export const FACTS_PROMPT = 'facts_v1'
+export const FACTS_PROMPT = 'facts_v2'
 
 export interface ReadDeps { db: DatabaseSync | null, models: ChatModel[], promptDir: string, timeoutMs: number, overBudget?: () => boolean }
 
@@ -101,6 +101,12 @@ export async function readMessage(m: MessageIn, master: Master, v: Vocabulary, d
   for (const c of aiFacts) {
     if (!c.fact) continue
     const twin = ruleFacts.find(r => r.fact!.kind === c.fact!.kind)
+    // A field the model left empty takes the rules' value: the rules set a value only when the text or the master
+    // data gives it (the quantity and station of the part an ECN replaces, for example).
+    if (twin) {
+      const filled = c.fact as Record<string, unknown>
+      for (const [k, value] of Object.entries(twin.fact!)) if ((filled[k] === null || filled[k] === undefined) && value !== null) filled[k] = value
+    }
     const differs = twin ? disagreement(c.fact, twin.fact!) : []
     // Two readers that disagree on a number the plan depends on: the model's reading is used, a person checks it.
     const notes = differs.length ? [...c.problems, `the rules read ${differs.join(', ')} differently`] : c.problems

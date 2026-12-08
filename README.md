@@ -105,7 +105,9 @@ Whole 25-day runs on a private copy of the factory API, against the factory's ex
 | Own run 2 (rush orders, supplier delays, less stock) | RM 19,807 | RM 88,319 | 78 % | 77.1 % / 28.6 % |
 
 Message reading by the rules: 100 % of fields on the factory's own messages, 82.2 % on 24 held-out messages before the
-error analysis and 100 % on 8 fresh messages after it; 0 made-up facts; every hostile message caught. Re-plan p95 under
+error analysis and 100 % on 8 fresh messages after it; 0 made-up facts; every hostile message caught. With
+`gpt-6-luna` as second reader: 99.4 %, 97.8 % and 100 % on the same sets, 0 ordinary messages wrongly held, 2.4 s
+per message in the background. Re-plan p95 under
 0.7 s; 50 planners reading at once: p50 85 ms, 0 errors. Details, test sets and error analysis:
 [docs/evaluation.md](docs/evaluation.md).
 
@@ -117,8 +119,8 @@ caching, timeouts, fallbacks and the AI harness (prompts, structured output, che
 
 ## Cost
 
-About USD 0.0002 per message read and per plan summary with `gpt-6-luna`; about USD 0.02 per 25-day run at the test
-runs' volume and USD 0.07 a month for one factory with a busy inbox. The planning itself is code and costs nothing per
+Measured with `gpt-6-luna`: USD 0.000225 per message read and USD 0.000388 per plan summary; USD 0.015 for a whole
+25-day run, about USD 0.11 a month for one factory with a busy inbox. The planning itself is code and costs nothing per
 run. Tokens, prices with their source and the calculation: [docs/cost.md](docs/cost.md).
 
 ## Assumptions, risks and limits

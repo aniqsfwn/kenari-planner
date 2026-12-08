@@ -1,0 +1,32 @@
+
+> kenari-planner@0.1.0 run-days
+> node --env-file-if-exists=../.env scripts/run-days.ts practice1 --ai
+
+day 1: 1350 ms, cost so far 19.39
+day 2: 406 ms, cost so far 38.71
+day 3: 442 ms, cost so far 512.52
+day 4: 208 ms, cost so far 799.43
+day 5: 117 ms, cost so far 1075.88
+day 6: 288 ms, cost so far 3310.07
+day 7: 272 ms, cost so far 4458.6
+day 8: 330 ms, cost so far 16330.51
+day 9: 373 ms, cost so far 17466.4
+day 10: 252 ms, cost so far 18493.98
+day 11: 179 ms, cost so far 19759.08
+day 12: 159 ms, cost so far 20496.45
+day 13: 149 ms, cost so far 21195.42
+day 14: 121 ms, cost so far 21939.69
+day 15: 96 ms, cost so far 22676.82
+day 16: 148 ms, cost so far 23419.23
+day 17: 111 ms, cost so far 24566.88
+day 18: 144 ms, cost so far 25966.09
+day 19: 59 ms, cost so far 27673.92
+day 20: 85 ms, cost so far 29190.22
+day 21: 110 ms, cost so far 30438.3
+day 22: 44 ms, cost so far 31621.09
+day 23: 57 ms, cost so far 32354.98
+day 24: 25 ms, cost so far 33170.74
+day 25: 11 ms, cost so far 33724.5
+
+practice1: total RM 33724.5 {"expedite":11739,"holding":2375.5,"late_penalty":19400,"obsolete":0,"overtime":210,"waste":0} on time 65.6% | reading 100% | re-plan p95 442 ms
+-> evaluation\results\practice1_ai.json

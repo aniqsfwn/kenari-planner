@@ -8,7 +8,7 @@ import { CloudModel, LocalModel, type ChatModel } from '../server/ai/models.ts'
 import { openDb } from '../server/db/db.ts'
 import { FactoryClient } from '../server/factory/client.ts'
 import { startSimulator } from '../server/factory/launch.ts'
-import { readMessage } from '../server/facts/read.ts'
+import { FACTS_PROMPT, readMessage } from '../server/facts/read.ts'
 import { vocabularyOf } from '../server/facts/rules.ts'
 import { expectedFact, scoreFact, type ScenarioEvent } from '../server/facts/truth.ts'
 import type { Fact } from '../server/facts/types.ts'
@@ -76,10 +76,10 @@ function summary(set: string) {
     msPerMessage: { p50: [...xs.map(r => r.ms)].sort((a, b) => a - b)[Math.floor(xs.length / 2)], max: Math.max(...xs.map(r => r.ms)) },
   }
 }
-const out = { at: new Date().toISOString(), reader: ai ? `rules + ${models.map(m => m.name).join(' + ')}` : 'rules', practice: summary('practice'), heldOut: summary('held-out'),
+const out = { at: new Date().toISOString(), reader: ai ? `rules + ${models.map(m => m.name).join(' + ')} (${FACTS_PROMPT})` : 'rules', practice: summary('practice'), heldOut: summary('held-out'),
   fresh: summary('fresh'), all: summary('all'), misses: rows.filter(r => r.wrong.length || r.madeUp || r.instructionsExpected !== r.instructionsFound), rows }
 mkdirSync(resolve('../evaluation/results'), { recursive: true })
-const target = resolve('../evaluation/results', `facts_${ai ? 'ai' : 'rules'}.json`)
+const target = resolve('../evaluation/results', ai ? `facts_ai_${FACTS_PROMPT.replace('facts_', '')}.json` : 'facts_rules.json')
 writeFileSync(target, JSON.stringify(out, null, 2))
 console.log(JSON.stringify({ reader: out.reader, practice: out.practice, heldOut: out.heldOut, fresh: out.fresh }, null, 1))
 for (const m of out.misses) console.log(`- ${m.id}: ${m.wrong.join('; ')}${m.madeUp ? ` made up ${m.madeUp}` : ''}${m.instructionsExpected !== m.instructionsFound ? ` instructions ${m.instructionsFound}` : ''} | ${m.text.slice(0, 70)}`)

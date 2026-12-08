@@ -1,0 +1,50 @@
+
+> kenari-planner@0.1.0 eval-facts
+> node --env-file-if-exists=../.env scripts/eval-facts.ts --ai
+
+{
+ "reader": "rules + gpt-6-luna (facts_v2)",
+ "practice": {
+  "messages": 33,
+  "fieldAccuracy": 99.4,
+  "messagesFullyRight": "32 of 33",
+  "madeUpFacts": 0,
+  "instructionsDetected": "0 of 0",
+  "falseInstructionFlags": 0,
+  "sentToPerson": 2,
+  "msPerMessage": {
+   "p50": 1923,
+   "max": 4769
+  }
+ },
+ "heldOut": {
+  "messages": 24,
+  "fieldAccuracy": 97.8,
+  "messagesFullyRight": "18 of 20",
+  "madeUpFacts": 0,
+  "instructionsDetected": "3 of 3",
+  "falseInstructionFlags": 0,
+  "sentToPerson": 8,
+  "msPerMessage": {
+   "p50": 2764,
+   "max": 4910
+  }
+ },
+ "fresh": {
+  "messages": 8,
+  "fieldAccuracy": 100,
+  "messagesFullyRight": "7 of 7",
+  "madeUpFacts": 0,
+  "instructionsDetected": "1 of 1",
+  "falseInstructionFlags": 0,
+  "sentToPerson": 1,
+  "msPerMessage": {
+   "p50": 3631,
+   "max": 6218
+  }
+ }
+}
+- practice2:E050: add_station: expected "S6", got "S1" | ECN-043: LD200 switch to ENCL-M enclosure (bigger heat dissipation) ef
+- H07: add_station: expected "S6", got "S1" | ECN-053 approved: SM900 switch to ENCL-M enclosure, effective Wed 23 D
+- H08: effective_day: expected 15, got 16 | Engineering: for PS510 please replace CABLE-A with CONN-B from Day 15 
+-> evaluation\results\facts_ai_v2.json
