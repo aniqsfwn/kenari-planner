@@ -26,7 +26,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - name: Tests (need the simulator next to this repository)
-        run: if [ -d ../../factory-sim/app ]; then npm test; else echo "simulator not available: tests skipped"; fi
+        run: |
+          if [ -d ../../factory-sim/app ]; then npm test; else echo "simulator not available: tests skipped"; fi
       - run: npm audit --omit=dev --audit-level=high
       - name: No secrets in the repository
         working-directory: .
