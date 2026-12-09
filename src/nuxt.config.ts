@@ -5,7 +5,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   devtools: { enabled: false },
   modules: ['nuxt-auth-utils'],
-  css: ['~/assets/main.css'],
+  css: ['@fontsource/barlow/latin-400.css', '@fontsource/barlow/latin-500.css', '@fontsource/barlow/latin-600.css',
+    '@fontsource/barlow-condensed/latin-500.css', '@fontsource/barlow-condensed/latin-600.css', '~/assets/main.css'],
   // Settings are read from the environment by server/settings.ts when used, not baked into the build.
   runtimeConfig: {
     session: { maxAge: 60 * 60 * 10, cookie: { sameSite: 'lax', secure: false } },

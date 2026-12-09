@@ -26,16 +26,20 @@ async function submit() {
 </script>
 
 <template>
-  <section class="card narrow">
-    <h1>Sign in</h1>
-    <p class="muted small">Kenari Electronics planning office. Every sign-in is recorded.</p>
-    <form novalidate @submit.prevent="submit">
-      <label for="email">Email</label>
-      <input id="email" v-model="form.email" type="email" autocomplete="username" required>
-      <label for="password">Password</label>
-      <input id="password" v-model="form.password" type="password" autocomplete="current-password" required>
-      <p v-if="error" class="error" role="alert">{{ error }}</p>
-      <button type="submit" :disabled="busy || !hydrated">{{ busy ? 'Signing in…' : 'Sign in' }}</button>
-    </form>
+  <section class="signin">
+    <div class="card">
+      <span class="mark-name">Kenari</span>
+      <div class="line-art" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
+      <h1 class="sr-only">Sign in</h1>
+      <p class="muted small">Production planning for Kenari Electronics. Sign in with your work email; every sign-in is recorded.</p>
+      <form novalidate @submit.prevent="submit">
+        <label for="email">Email</label>
+        <input id="email" v-model="form.email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input id="password" v-model="form.password" type="password" autocomplete="current-password" required>
+        <p v-if="error" class="error" role="alert">{{ error }}</p>
+        <button type="submit" :disabled="busy || !hydrated">{{ busy ? 'Signing in…' : 'Sign in' }}</button>
+      </form>
+    </div>
   </section>
 </template>

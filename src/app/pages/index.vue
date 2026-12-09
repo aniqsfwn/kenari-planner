@@ -43,8 +43,8 @@ async function submit() {
     <p v-if="error" class="error" role="alert">{{ error }}</p>
     <div v-if="!plan" class="card"><h1>Waiting for the first plan</h1><p class="muted">The planner reads the factory's briefing and messages and plans the day. This page fills in by itself.</p></div>
     <template v-else-if="view">
-      <div class="row-between">
-        <h1>Plan for day {{ view.day }} <span class="muted">({{ view.date }}) · version {{ plan.version }}</span></h1>
+      <div class="page-head">
+        <h1>Plan for day {{ view.day }}<span class="when">{{ view.date }}, version {{ plan.version }}</span></h1>
         <div class="actions">
           <NuxtLink v-if="state && state.versions.length > 1" class="button secondary" :to="`/changes?a=${state.versions[1]!.id}&b=${state.versions[0]!.id}`">Before and after</NuxtLink>
           <button v-if="planner" class="secondary" type="button" :disabled="!hydrated || busy !== ''" @click="replan">{{ busy === 'replan' ? 'Re-planning…' : 'Re-plan now' }}</button>
@@ -53,7 +53,7 @@ async function submit() {
           </button>
         </div>
       </div>
-      <p class="muted small">Re-planned {{ new Date(plan.createdAt).toLocaleTimeString() }} in {{ plan.replanMs }} ms after: {{ plan.trigger }}<span v-if="updatedAt"> · screen updated {{ updatedAt.toLocaleTimeString() }}</span></p>
+      <p class="lede">Made at {{ new Date(plan.createdAt).toLocaleTimeString() }} in {{ plan.replanMs }} ms, cause: {{ plan.trigger.replace('simulator: ', 'factory, ') }}.<span v-if="updatedAt"> Screen updated {{ updatedAt.toLocaleTimeString() }}.</span></p>
       <p v-if="message" class="ok" role="status">{{ message }}</p>
       <p v-if="failure" class="error" role="alert">{{ failure }}</p>
 
@@ -63,23 +63,23 @@ async function submit() {
       </div>
 
       <div class="figures card">
-        <div><span class="label">Cost so far</span><span class="big">{{ rm(view.costSoFar) }}</span></div>
-        <div><span class="label">Predicted late penalties to day {{ view.lastDay }}</span><span class="big">{{ rm(view.kpi.penalty) }}</span></div>
-        <div><span class="label">Orders predicted late</span><span class="big" :class="{ warn: view.kpi.lateOrders }">{{ view.kpi.lateOrders }} of {{ view.kpi.openOrders }}</span></div>
-        <div><span class="label">At risk (no slack)</span><span class="big">{{ view.kpi.atRisk }}</span></div>
-        <div><span class="label">Overtime planned (horizon)</span><span class="big">{{ rm(view.kpi.overtime) }}</span></div>
-        <div><span class="label">Expedite premium today</span><span class="big">{{ rm(view.kpi.expedite) }}</span></div>
+        <div><span class="label">Cost so far</span><span class="figure">{{ rm(view.costSoFar) }}</span></div>
+        <div><span class="label">Late penalties predicted to day {{ view.lastDay }}</span><span class="figure">{{ rm(view.kpi.penalty) }}</span></div>
+        <div><span class="label">Orders predicted late</span><span class="figure" :class="{ warn: view.kpi.lateOrders }">{{ view.kpi.lateOrders }} of {{ view.kpi.openOrders }}</span></div>
+        <div><span class="label">Orders with no slack</span><span class="figure">{{ view.kpi.atRisk }}</span></div>
+        <div><span class="label">Overtime planned to day {{ view.lastDay }}</span><span class="figure">{{ rm(view.kpi.overtime) }}</span></div>
+        <div><span class="label">Expedite premium today</span><span class="figure">{{ rm(view.kpi.expedite) }}</span></div>
       </div>
 
       <div class="card" :class="{ attention: pending.length }">
-        <h2>Needs a planner's decision <span class="muted small">({{ pending.length }} waiting)</span></h2>
+        <h2>Needs a planner's decision<span v-if="pending.length" class="muted small">, {{ pending.length }} waiting</span></h2>
         <p v-if="!pending.length" class="muted">Nothing waits for approval.</p>
         <ul class="plain">
           <li v-for="f in pending" :key="f.item" class="flag-item">
             <div><strong>{{ f.title }}</strong><br><span class="small">{{ f.detail }}</span></div>
             <div v-if="planner" class="actions">
               <button type="button" :disabled="!hydrated || busy !== ''" @click="decide(f.item, 'approved')">{{ f.kind === 'fact' ? 'Confirm' : 'Approve' }}</button>
-              <button type="button" class="secondary" :disabled="!hydrated || busy !== ''" @click="decide(f.item, 'rejected')">{{ f.kind === 'fact' ? 'Reject' : 'Reject' }}</button>
+              <button type="button" class="secondary" :disabled="!hydrated || busy !== ''" @click="decide(f.item, 'rejected')">Reject</button>
             </div>
           </li>
         </ul>
@@ -94,15 +94,15 @@ async function submit() {
         <div class="card">
           <h2>What changed and its effect</h2>
           <p v-if="!plan.explanation.changes.length" class="muted">No new messages or order changes since the previous plan.</p>
-          <ul class="plain">
-            <li v-for="(c, i) in plan.explanation.changes" :key="i" class="theme"><strong>{{ c.title }}</strong><span v-if="c.messageId" class="ref"> · message {{ c.messageId }}</span><br>{{ c.effect }}</li>
+          <ul class="plain changes">
+            <li v-for="(c, i) in plan.explanation.changes" :key="i"><strong>{{ c.title }}</strong> <span v-if="c.messageId" class="ref">(message {{ c.messageId }})</span><br>{{ c.effect }}</li>
           </ul>
-          <NuxtLink to="/changes" class="small">All messages and plan versions →</NuxtLink>
+          <NuxtLink to="/changes" class="small">See every message and plan version</NuxtLink>
         </div>
         <div class="card">
           <h2>Risks</h2>
           <p v-if="!plan.explanation.risks.length" class="muted">No order is predicted late.</p>
-          <ul><li v-for="(r, i) in plan.explanation.risks" :key="i">{{ r }}</li></ul>
+          <ul class="risks"><li v-for="(r, i) in plan.explanation.risks" :key="i">{{ r }}</li></ul>
           <h2>Decisions in this plan</h2>
           <ul><li v-for="(d, i) in plan.explanation.decisions" :key="i">{{ d }}</li></ul>
         </div>

@@ -40,8 +40,8 @@ async function resetPassword(u: User) {
 </script>
 
 <template>
+  <div class="page-head"><h1>Administration</h1></div>
   <section class="card">
-    <h1>Administration</h1>
     <p class="small muted">Administrators manage accounts and see the AI trace and the audit trail. They cannot approve decisions or submit plans.</p>
     <p v-if="message" role="status" class="ok">{{ message }}</p>
     <p v-if="error" class="error" role="alert">{{ error }}</p>

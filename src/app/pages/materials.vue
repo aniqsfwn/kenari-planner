@@ -10,14 +10,14 @@ const height = (v: number, m: number) => `${Math.max(v > 0 ? 2 : 0, Math.round(3
 
 <template>
   <section>
-    <div class="row-between">
-      <h1>Material needs <span v-if="view" class="muted">· day {{ view.day }}</span></h1>
-      <div class="actions" role="group" aria-label="Show">
-        <button type="button" :class="filter === 'attention' ? '' : 'secondary'" @click="filter = 'attention'">Needs attention</button>
-        <button type="button" :class="filter === 'all' ? '' : 'secondary'" @click="filter = 'all'">All materials</button>
+    <div class="page-head">
+      <h1>Materials<span v-if="view" class="when">day {{ view.day }}</span></h1>
+      <div class="toggle" role="group" aria-label="Show">
+        <button type="button" :aria-pressed="filter === 'attention'" @click="filter = 'attention'">Needs attention</button>
+        <button type="button" :aria-pressed="filter === 'all'" @click="filter = 'all'">All materials</button>
       </div>
     </div>
-    <p class="muted small">
+    <p class="lede">
       Need per day for the next {{ view?.materials[0]?.need.length ?? 10 }} days: dark = planned production of known orders, light = expected new orders (from 60 days of history).
       Arrivals show the day the supplier promised and the day it will really arrive after the delays announced in messages.
     </p>
@@ -26,7 +26,7 @@ const height = (v: number, m: number) => `${Math.max(v > 0 ? 2 : 0, Math.round(3
         <thead><tr><th>Material</th><th>Status</th><th class="num">Stock</th><th>Need, next days</th><th>On order (promised → expected)</th><th>Runs short</th><th>Bought today</th><th /></tr></thead>
         <tbody>
           <template v-for="m in materials" :key="m.material">
-            <tr :class="{ flagged: m.status === 'short' }">
+            <tr :class="{ flagged: m.status === 'short' || m.status === 'covered', soft: m.status === 'covered' }">
               <th scope="row">{{ m.material }}<br><span class="small muted">{{ m.name }}</span></th>
               <td><span :class="['badge', m.status]">{{ m.status === 'short' ? 'short' : m.status === 'covered' ? 'covered by today\'s buy' : m.status === 'watch' ? `covered to day ${(m.shortDayAfter ?? 1) - 1}` : 'ok' }}</span></td>
               <td class="num">{{ num(m.stock, 2) }}<span v-for="h in m.holds" :key="h.day" class="flag"><br>−{{ h.qty }} on hold day {{ h.day }}</span></td>

@@ -31,22 +31,23 @@ async function compare() {
 }
 onMounted(load)
 watch(() => state.value?.plan?.id, load)
-const fmt = (d: Record<string, unknown>) => Object.entries(d).filter(([k, v]) => k !== 'kind' && v !== null).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`).join(' · ')
+const fmt = (d: Record<string, unknown>) => Object.entries(d).filter(([k, v]) => k !== 'kind' && v !== null).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(', ')
 const arrow = (x: number | null, y: number | null) => `${x ?? '–'} → ${y ?? '–'}`
 </script>
 
 <template>
   <section>
-    <h1>What changed and why</h1>
+    <div class="page-head"><h1>What changed and why</h1></div>
+    <p class="lede">Every message with what was read from it, and any two plan versions side by side.</p>
     <div class="two">
       <div class="card">
         <h2>Messages and what was read from them</h2>
-        <p class="muted small">Every inbox message is read by rules at once and by the AI model in the background. A fact is checked against the master data and the message text before the plan uses it. A message that tries to give instructions is held until a planner confirms it.</p>
+        <p class="small muted">Every inbox message is read by rules at once and by the AI model in the background. A fact is checked against the master data and the message text before the plan uses it. A message that tries to give instructions is held until a planner confirms it.</p>
         <p v-if="!messages.length" class="muted">No messages yet.</p>
         <article v-for="m in messages" :key="m.id" class="message">
           <div class="row-between small">
-            <strong>{{ m.msgId }} · day {{ m.day }} · {{ m.sender }} ({{ m.channel }})</strong>
-            <span>read by {{ m.readBy === 'ai' ? 'AI model + checks' : 'rules' }}<span v-if="m.uncertain" class="badge pending">uncertain</span><span v-if="m.givesInstructions" class="badge late">gives instructions</span></span>
+            <strong>{{ m.msgId }}, day {{ m.day }}, {{ m.sender }} by {{ m.channel }}</strong>
+            <span class="actions">read by {{ m.readBy === 'ai' ? 'AI model + checks' : 'rules' }} <span v-if="m.uncertain" class="badge pending">uncertain</span> <span v-if="m.givesInstructions" class="badge late">gives instructions</span></span>
           </div>
           <p class="quote">{{ m.text }}</p>
           <ul class="plain small">
@@ -62,8 +63,8 @@ const arrow = (x: number | null, y: number | null) => `${x ?? '–'} → ${y ?? 
         <div class="card">
           <h2>Before and after a re-plan</h2>
           <div class="grid3">
-            <label>Before <select v-model.number="a" @change="compare"><option v-for="p in plans" :key="p.id" :value="p.id">Day {{ p.day }} v{{ p.version }} · {{ new Date(p.createdAt).toLocaleTimeString() }}</option></select></label>
-            <label>After <select v-model.number="b" @change="compare"><option v-for="p in plans" :key="p.id" :value="p.id">Day {{ p.day }} v{{ p.version }} · {{ new Date(p.createdAt).toLocaleTimeString() }}</option></select></label>
+            <label>Before <select v-model.number="a" @change="compare"><option v-for="p in plans" :key="p.id" :value="p.id">Day {{ p.day }} version {{ p.version }}, {{ new Date(p.createdAt).toLocaleTimeString() }}</option></select></label>
+            <label>After <select v-model.number="b" @change="compare"><option v-for="p in plans" :key="p.id" :value="p.id">Day {{ p.day }} version {{ p.version }}, {{ new Date(p.createdAt).toLocaleTimeString() }}</option></select></label>
           </div>
           <template v-if="diff">
             <p class="small muted">After: {{ diff.after.trigger }}</p>

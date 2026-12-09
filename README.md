@@ -53,8 +53,8 @@ sender when a message is vague, several factories ([improvement plan](docs/impro
 
 | | |
 | --- | --- |
-| ![Overview](docs/screens/overview.png) **Overview:** summary, cost, decisions waiting, what changed and its effect, risks | ![Job queue](docs/screens/orders.png) **Job queue:** orders by risk, progress per station, predicted finish and why late, tomorrow at each station |
-| ![Materials](docs/screens/materials.png) **Materials:** need by day, stock and holds, promised and real arrival days, shortages, today's purchases | ![Stations](docs/screens/stations.png) **Stations:** up, degraded or down, back on which day, capacity ahead, load and overtime |
+| ![Today's plan](docs/screens/overview.png) **Today's plan:** summary, cost, decisions waiting, what changed and its effect, risks | ![Job queue](docs/screens/orders.png) **Job queue:** orders by risk, progress per station, predicted finish and why late, tomorrow at each station |
+| ![Materials](docs/screens/materials.png) **Materials:** need by day, stock and holds, promised and real arrival days, shortages, today's purchases | ![Stations](docs/screens/stations.png) **Stations:** running, reduced or down, back on which day, capacity ahead, load and overtime |
 | ![What changed](docs/screens/changes.png) **What changed:** each message and what was read from it, before and after of any two plan versions | |
 
 Why each element is there: [docs/screens.md](docs/screens.md).
@@ -126,7 +126,7 @@ run. Tokens, prices with their source and the calculation: [docs/cost.md](docs/c
 ## Assumptions, risks and limits
 
 - **When not to trust the plan:** when a station's status or a message's fact is marked "to check" and nobody has
-  confirmed it; when the status line says the factory is not reachable (the screens show the last plan); when a large
+  confirmed it; when the side rail says the factory is not reachable (the screens show the last plan); when a large
   share of tomorrow's need is the forecast (light bars on the materials screen) rather than known orders.
 - **Repair estimates** are padded by half a day when the sender hedges; a message saying a station is back replaces the
   estimate. An estimate nobody updates may still be wrong.

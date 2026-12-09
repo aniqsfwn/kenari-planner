@@ -1,13 +1,25 @@
 # Planner screens
 
 Five pages, one shared live state. Every page updates by itself when anything changes (a new plan version, a message,
-a decision, a submission): the server pushes an event, the page re-reads the state. A status line on every page shows
-whether the factory is connected, the day and clock, whether today's plan is submitted, whether live updates are on and
-what the AI has cost today, so a planner never trusts a stale screen without knowing it.
+a decision, a submission): the server pushes an event, the page re-reads the state.
 
-![Overview](screens/overview.png)
+Every page has the same frame:
 
-## 1. Overview: what to do now
+- **The production line across the top.** S1 to S6 in routing order, as one strip: each station's state today (running,
+  reduced, down, and the day it is back), and a bar for the load this plan puts on it. A breakdown message turns its
+  segment amber or red on every screen within a second, before the planner has opened anything. A segment opens that
+  station's card.
+- **The rail on the left.** The pages, the number of decisions waiting, and the system's own state: factory connected,
+  the day and clock, whether today's plan is sent, live updates, and what the AI has cost today. A planner never trusts a
+  stale screen without knowing it.
+
+Colour is kept for state: green running or done, amber reduced or waiting for a person, red down, late or short. Actions
+are steel blue. Headings, station codes and figures are set in a condensed industrial face (Barlow Condensed) so six
+stations and six figures fit on one line.
+
+![Today's plan](screens/overview.png)
+
+## 1. Today's plan: what to do now
 
 | Element | Why a planner needs it |
 | --- | --- |
@@ -43,7 +55,7 @@ what the AI has cost today, so a planner never trusts a stale screen without kno
 
 | Element | Why |
 | --- | --- |
-| Up / degraded / down, and "expected back on day N" | The first question after a breakdown |
+| Running / reduced / down, and "expected back on day N" | The first question after a breakdown |
 | Capacity today, minutes lost, planned load and overtime as a bar (the line is normal capacity) | Whether the station is the bottleneck today and how much overtime is used |
 | Capacity for the next 6 days (lost days highlighted) | The plan behind the repair estimate, including the half day added when the message is not sure |
 | The message the estimate comes from | So the planner can judge the source ("Technician thinks about 2 days … will update") |

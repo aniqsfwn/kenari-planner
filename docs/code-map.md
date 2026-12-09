@@ -18,6 +18,6 @@
 | | `src/server/services/accounts.ts`, `src/server/db/*` | Accounts (argon2id, lockout), SQLite with numbered migrations, append-only audit |
 | AI | `src/server/ai/models.ts`, `summary.ts`, `prompts/*.md` | Cloud and local models, retries, prices, trace, cache; the checked summary |
 | API | `src/server/api/**` | `state`, `messages`, `plans`, `plans/compare`, `decisions`, `replan`, `submit`, `stream` (SSE), `report`, `ai-usage`, `auth/*`, `admin/*` |
-| Screens | `src/app/pages/*.vue`, `src/app/composables/useLive.ts` | Overview, job queue, materials, stations, what changed, administration; live state |
+| Screens | `src/app/pages/*.vue`, `src/app/layouts/default.vue`, `src/app/components/LineStrip.vue`, `src/app/assets/main.css`, `src/app/composables/useLive.ts` | Today's plan, job queue, materials, stations, what changed, administration; the side rail and the production line strip on every page; live state |
 | Scripts | `src/scripts/*.ts` | `run-days`, `eval-facts`, `make-test-runs`, `capacity`, `create-user` |
 | Tests | `tests/*.test.ts` | Reading, checks, real arrival days; twin against the factory's dry run; plan checks; the planning loop end to end |
